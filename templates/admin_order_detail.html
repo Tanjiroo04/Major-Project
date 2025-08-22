@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Order #{{ order.id }}</h2>
+<p><strong>{{ order.customer_name }}</strong> — {{ order.phone }}<br>{{ order.address }}</p>
+<table>
+  <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+  {% for it in items %}
+  <tr><td>{{ it.name }}</td><td>{{ it.quantity }}</td><td>₹ {{ '%.2f'|format(it.price) }}</td></tr>
+  {% endfor %}
+</table>
+<p class="right"><strong>Total: ₹ {{ '%.2f'|format(order.total) }}</strong></p>
+
+<form method="post" action="{{ url_for('update_status', order_id=order.id) }}">
+  <label>Update Status
+    <select name="status">
+      {% for s in ['Placed','Preparing','Out for Delivery','Completed','Cancelled'] %}
+      <option value="{{ s }}" {% if order.status==s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

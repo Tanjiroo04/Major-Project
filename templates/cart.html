@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 800px; margin: auto; padding: 40px;">
+
+  <h1 style="text-align:center; color:#ff4d4d;">🛒 Your Cart - Sohail Online Food</h1>
+
+  {% if cart_items %}
+    <table style="width:100%; margin-top:30px; border-collapse: collapse;">
+      <tr style="background:#ff4d4d; color:white;">
+        <th style="padding:12px;">Item</th>
+        <th style="padding:12px;">Price</th>
+        <th style="padding:12px;">Quantity</th>
+        <th style="padding:12px;">Total</th>
+        <th style="padding:12px;">Action</th>
+      </tr>
+
+      {% for item in cart_items %}
+      <tr style="text-align:center; border-bottom:1px solid #ddd;">
+        <td style="padding:12px;">{{ item['name'] }}</td>
+        <td style="padding:12px;">₹{{ item['price'] }}</td>
+        <td style="padding:12px;">{{ item['quantity'] }}</td>
+        <td style="padding:12px;">₹{{ item['price'] * item['quantity'] }}</td>
+        <td style="padding:12px;">
+          <form action="{{ url_for('remove_from_cart', item_id=item['id']) }}" method="post" style="display:inline;">
+            <button style="padding:6px 12px; background:#ff4d4d; color:white; border:none; border-radius:5px; cursor:pointer;">
+              Remove
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h3 style="text-align:right; margin-top:20px; color:#333;">
+      Grand Total: ₹{{ total }}
+    </h3>
+
+    <div style="text-align:right; margin-top:20px;">
+      <a href="{{ url_for('checkout') }}">
+        <button style="padding:12px 25px; font-size:16px;">Proceed to Checkout</button>
+      </a>
+    </div>
+  {% else %}
+    <p style="text-align:center; font-size:18px; color:#555; margin-top:40px;">
+      Your cart is empty 😕 <br>
+      <a href="{{ url_for('menu') }}">
+        <button style="margin-top:15px; padding:10px 20px;">Browse Menu</button>
+      </a>
+    </p>
+  {% endif %}
+
+</div>
+{% endblock %}

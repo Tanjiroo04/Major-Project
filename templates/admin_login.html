@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Login</h2>
+<form method="post" class="form small">
+  <label>Password <input name="password" type="password" required></label>
+  <button type="submit">Login</button>
+</form>
+<p class="muted">Demo password: <code>admin</code></p>
+{% endblock %}
